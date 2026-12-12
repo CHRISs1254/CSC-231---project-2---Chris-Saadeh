@@ -3,7 +3,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using TMPro;
 
-// One manager for every screen: title, pause, game over, level complete, and the HUD.
+// One manager for every screen: title, level select, settings, pause, game over, level complete, and the HUD.
+// Every level scene has its own GameManager.
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;      // lets other scripts call GameManager.instance.Win() etc.
@@ -14,7 +15,10 @@ public class GameManager : MonoBehaviour
     public GameObject pausePanel;
     public GameObject gameOverPanel;
     public GameObject winPanel;
-    public GameObject controlsPanel;         // "How to Play" screen, shown after pressing Play
+    public GameObject controlsPanel;         // "How to Play" screen, shown before Level 1
+    public GameObject levelSelectPanel;      // shown after pressing Play
+    public GameObject settingsPanel;         // music and sound effect volume, opened from title or pause
+    public GameObject nextLevelButton;       // on the win screen, hidden when there is no next level
     public GameObject hud;                   // the in-game UI (health bar, lives, souls, objective)
 
     [Header("HUD")]
@@ -22,12 +26,19 @@ public class GameManager : MonoBehaviour
 
     public PlayerHealth player;              // drag the Player here
 
-    // static = survives a scene reload. True only the first time, so Restart skips the title.
-    private static bool showTitle = true;
+    // What to show when a scene has just loaded.
+    // static = survives loading a scene, so Restart can skip the title.
+    private enum StartScreen
+    { Title, Controls, Playing }
+
+    private static StartScreen startScreen = StartScreen.Title;
 
     private bool playing;                    // true while the player is actually playing
     private bool paused;
     private PlayerMovement movement;
+
+    // This level's number = its place in the Build Profiles scene list (0 = Level 1)
+    private int CurrentLevel => SceneManager.GetActiveScene().buildIndex;
 
     private void Awake()
     {
@@ -39,14 +50,19 @@ public class GameManager : MonoBehaviour
         movement = player.GetComponent<PlayerMovement>();
 
         HideAll();
-        if (showTitle)
+        if (startScreen == StartScreen.Title)
         {
             titlePanel.SetActive(true);
             Freeze(true);                    // game waits behind the title
         }
+        else if (startScreen == StartScreen.Controls && controlsPanel != null)
+        {
+            controlsPanel.SetActive(true);
+            Freeze(true);                    // game waits behind the controls
+        }
         else
         {
-            BeginPlaying();                  // came from Restart: skip the title and the controls
+            BeginPlaying();                  // came from Restart or a later level: play right away
         }
     }
 
@@ -56,11 +72,13 @@ public class GameManager : MonoBehaviour
         if (livesText != null)
             livesText.text = "Lives: " + SoulCounter.Number(player.Lives);   // number in the normal font (see SoulCounter)
 
-        // Esc opens/closes the pause menu, only while playing
-        if (Keyboard.current.escapeKey.wasPressedThisFrame && playing)
+        // Esc goes back one screen, or opens/closes the pause menu while playing
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (paused) Resume();
-            else Pause();
+            if (settingsPanel.activeSelf) CloseSettings();
+            else if (levelSelectPanel.activeSelf) BackToTitle();
+            else if (paused) Resume();
+            else if (playing) Pause();
         }
 
         // On the controls screen, Enter works like the Start button
@@ -71,16 +89,45 @@ public class GameManager : MonoBehaviour
 
     // ---------- Buttons call these (Button > On Click) ----------
 
-    // Title screen > Play: show the controls first (the game stays frozen behind them)
+    // Title screen > Play: choose a level (the game stays frozen behind it)
     public void StartGame()
     {
-        if (controlsPanel == null)
-        {
-            BeginPlaying();                  // no controls screen made yet: just play
-            return;
-        }
         HideAll();
-        controlsPanel.SetActive(true);
+        levelSelectPanel.SetActive(true);
+    }
+
+    // Level select > Back
+    public void BackToTitle()
+    {
+        HideAll();
+        titlePanel.SetActive(true);
+    }
+
+    // Level select > a level button (0 = Level 1)
+    public void LoadLevel(int level)
+    {
+        if (!SaveSystem.IsUnlocked(level) || !LevelExists(level)) return;
+
+        // Level 1 shows the controls first, the other levels start right away
+        startScreen = level == 0 ? StartScreen.Controls : StartScreen.Playing;
+        LoadScene(level);
+    }
+
+    // Win screen > Next Level
+    public void NextLevel()
+    {
+        LoadLevel(CurrentLevel + 1);
+    }
+
+    // Title or pause > Settings. It opens on top, so closing it shows the menu you came from.
+    public void OpenSettings()
+    {
+        settingsPanel.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        settingsPanel.SetActive(false);
     }
 
     // Controls screen > Start (or Enter): the game really starts
@@ -108,16 +155,14 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        showTitle = false;                   // skip the title after reloading
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        startScreen = StartScreen.Playing;   // skip the title after reloading
+        LoadScene(CurrentLevel);
     }
 
     public void QuitToTitle()
     {
-        showTitle = true;                    // show the title after reloading
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        startScreen = StartScreen.Title;     // show the title after loading
+        LoadScene(0);                        // the title screen is in the first scene
     }
 
     public void QuitGame()
@@ -143,11 +188,27 @@ public class GameManager : MonoBehaviour
     {
         playing = false;
         hud.SetActive(false);
+
+        SaveSystem.UnlockLevel(CurrentLevel + 1);                    // saved, even after closing the game
+        nextLevelButton.SetActive(LevelExists(CurrentLevel + 1));    // no next level = no button
+
         winPanel.SetActive(true);
         Freeze(true);
     }
 
     // ---------- Helpers ----------
+
+    // Is there a scene with this number in Build Profiles?
+    private bool LevelExists(int level)
+    {
+        return level < SceneManager.sceneCountInBuildSettings;
+    }
+
+    private void LoadScene(int level)
+    {
+        Time.timeScale = 1f;                 // the menus freeze time, so unfreeze it first
+        SceneManager.LoadScene(level);
+    }
 
     private void HideAll()
     {
@@ -156,6 +217,8 @@ public class GameManager : MonoBehaviour
         gameOverPanel.SetActive(false);
         winPanel.SetActive(false);
         if (controlsPanel != null) controlsPanel.SetActive(false);
+        levelSelectPanel.SetActive(false);
+        settingsPanel.SetActive(false);
         hud.SetActive(false);
     }
 

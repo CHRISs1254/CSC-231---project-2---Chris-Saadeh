@@ -54,6 +54,10 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
+        // use the volumes the player saved, or the Inspector values the first time
+        musicVolume = SaveSystem.GetMusicVolume(musicVolume);
+        sfxVolume = SaveSystem.GetSfxVolume(sfxVolume);
+
         musicSource.clip = music;
         musicSource.loop = true;
         musicSource.volume = musicVolume;
@@ -120,6 +124,19 @@ public class AudioManager : MonoBehaviour
     {
         if (clip != null)
             sfxSource.PlayOneShot(clip, sfxVolume);
+    }
+
+    // ---------- Volume (the sliders in SettingsMenu call these) ----------
+
+    public void SetMusicVolume(float value)
+    {
+        musicVolume = value;
+        musicSource.volume = value;     // the music is already playing, so change it right away
+    }
+
+    public void SetSfxVolume(float value)
+    {
+        sfxVolume = value;              // every sound effect uses this number when it plays
     }
 
     // ---------- Mute ----------

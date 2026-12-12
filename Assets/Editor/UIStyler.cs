@@ -18,8 +18,10 @@ using TMPro;
 //   4. Puts the Dark Ages UI frames and buttons on the menus
 //   5. Uses the gothic font for every text
 //   6. Health bar, dash bar, lives and souls at the top left (HealthBar.cs and DashBar.cs keep the bars up to date)
+//   7. Level select and settings screens (the code for those is in UIStylerLevelMenus.cs)
 // Running it again is safe: it deletes what it made last time and makes it again.
-public static class UIStyler
+// partial = the class is split in two files: this one and UIStylerLevelMenus.cs
+public static partial class UIStyler
 {
     const string GameTitle = "Soulbound";    // change this to your game's name, then run Style UI again
 
@@ -114,19 +116,7 @@ public static class UIStyler
         // ---------- 2. Buttons ----------
         foreach (Button b in canvas.GetComponentsInChildren<Button>(true))
         {
-            Undo.RecordObject(b.image, "Style UI");
-            b.image.sprite = button;
-            b.image.type = Image.Type.Sliced;       // corners stay sharp, only the middle stretches
-            b.image.color = Color.white;            // show the sprite's real colors
-            b.image.pixelsPerUnitMultiplier = Multiplier(button, canvas);
-
-            Undo.RecordObject(b, "Style UI");
-            b.transition = Selectable.Transition.SpriteSwap;   // change the picture instead of the color
-            SpriteState state = new SpriteState();
-            state.highlightedSprite = buttonHover;   // mouse over it
-            state.pressedSprite = buttonHover;       // clicking it
-            state.selectedSprite = button;
-            b.spriteState = state;
+            StyleButton(b, button, buttonHover, canvas);
         }
 
         // ---------- 3. Gothic font on every text (except the key list, which uses a plain font so it's easy to read) ----------
@@ -156,8 +146,29 @@ public static class UIStyler
         if (souls != null && souls.text != null)
             PlaceText(souls.text, hudStart + new Vector2(0, -barSize.y - dashSize.y - HudGap), new Vector2(600, 80));
 
+        // ---------- 5. Level select, settings, and the buttons that open them ----------
+        BuildLevelMenus();
+
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
         Debug.Log("UI styled! Press Ctrl+S to save the scene.");
+    }
+
+    // Gives one button the pictures from the UI pack
+    static void StyleButton(Button b, Sprite button, Sprite buttonHover, Canvas canvas)
+    {
+        Undo.RecordObject(b.image, "Style UI");
+        b.image.sprite = button;
+        b.image.type = Image.Type.Sliced;       // corners stay sharp, only the middle stretches
+        b.image.color = Color.white;            // show the sprite's real colors
+        b.image.pixelsPerUnitMultiplier = Multiplier(button, canvas);
+
+        Undo.RecordObject(b, "Style UI");
+        b.transition = Selectable.Transition.SpriteSwap;   // change the picture instead of the color
+        SpriteState state = new SpriteState();
+        state.highlightedSprite = buttonHover;   // mouse over it
+        state.pressedSprite = buttonHover;       // clicking it
+        state.selectedSprite = button;
+        b.spriteState = state;
     }
 
     // ---------- Title screen ----------
