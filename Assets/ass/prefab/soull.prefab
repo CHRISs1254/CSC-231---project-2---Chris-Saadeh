@@ -164,4 +164,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0762a9fe914c8194ab87a1b9cf4bb267, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectible
-  pickupEffect: {fileID: 0}
+  pickupEffect: {fileID: 1686950520850645032, guid: dc80116a0e9adde49aaff3772058630c, type: 3}

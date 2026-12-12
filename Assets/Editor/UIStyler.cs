@@ -17,7 +17,7 @@ using TMPro;
 //   3. Objective banner at the top right while playing
 //   4. Puts the Dark Ages UI frames and buttons on the menus
 //   5. Uses the gothic font for every text
-//   6. Health bar, lives and souls at the top left (HealthBar.cs keeps the bar up to date)
+//   6. Health bar, dash bar, lives and souls at the top left (HealthBar.cs and DashBar.cs keep the bars up to date)
 // Running it again is safe: it deletes what it made last time and makes it again.
 public static class UIStyler
 {
@@ -35,14 +35,18 @@ public static class UIStyler
     const string ButtonHoverSprite = "32x32-Tilesheet_4"; // lighter button, shown when the mouse is on it
     const string BarFrameSprite = "32x32-Tilesheet_11";   // gold bar frame with the little crown
     const string BarFillSprite = "32x32-Tilesheet_14";    // red bar
+    const string DashFrameSprite = "32x32-Tilesheet_29";  // thin frame with gold ends
+    const string DashFillSprite = "32x32-Tilesheet_12";   // blue bar
 
     const float PixelScale = 4f;   // 1 pixel of the art = 4 pixels on a 1920x1080 screen, so it stays chunky
 
     // ---------- HUD layout (in pixels on a 1920x1080 screen) ----------
     //   [ health bar ]  Lives: 3
+    //   [ dash bar ]
     //   Souls: 0 / 5
     const float HudScale = 6f;                       // the health bar is drawn bigger than the menus
     static readonly Vector2 hudStart = new Vector2(80, -40);   // top-left corner of the health bar
+    const float DashScale = 5f;                      // the dash bar is a bit smaller than the health bar
     const float HudGap = 30f;                        // space between the bar and the texts
     const float HudFontSize = 56f;
     static readonly Color gold = new Color(0.95f, 0.8f, 0.5f, 1f);
@@ -144,10 +148,13 @@ public static class UIStyler
         if (gm.livesText != null)
             PlaceText(gm.livesText, hudStart + new Vector2(barSize.x + HudGap, 0), new Vector2(400, barSize.y));
 
-        // Souls: under the bar
+        // Dash bar: under the health bar
+        Vector2 dashSize = AddDashBar(gm, barSize.y);
+
+        // Souls: under the dash bar
         SoulCounter souls = Object.FindFirstObjectByType<SoulCounter>();
         if (souls != null && souls.text != null)
-            PlaceText(souls.text, hudStart + new Vector2(0, -barSize.y - HudGap / 2), new Vector2(600, 80));
+            PlaceText(souls.text, hudStart + new Vector2(0, -barSize.y - dashSize.y - HudGap), new Vector2(600, 80));
 
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
         Debug.Log("UI styled! Press Ctrl+S to save the scene.");
@@ -335,6 +342,36 @@ public static class UIStyler
         hb.player = gm.player;
         hb.fill = fill;
         EditorUtility.SetDirty(hb);
+        return size;
+    }
+
+    // Thin frame + blue fill, under the health bar. Works like AddHealthBar. Gives back its size.
+    static Vector2 AddDashBar(GameManager gm, float healthBarHeight)
+    {
+        float s = DashScale;
+        Transform hud = gm.hud.transform;
+        Sprite frameSprite = LoadSprite(DashFrameSprite);
+        Vector2 size = new Vector2(frameSprite.rect.width * s, frameSprite.rect.height * s);
+
+        Transform old = hud.Find("DashBar");
+        if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
+
+        GameObject bar = NewImage("DashBar", hud, frameSprite);
+        Place((RectTransform)bar.transform, new Vector2(0f, 1f),
+              hudStart + new Vector2(0, -healthBarHeight - HudGap / 2), size);
+
+        // The blue fill sits inside the frame's dark middle:
+        // 12 pixels in from the left and right, 2 pixels up, and 5 pixels tall
+        Image fill = NewImage("Fill", bar.transform, LoadSprite(DashFillSprite)).GetComponent<Image>();
+        Place(fill.rectTransform, Vector2.zero, new Vector2(12 * s, 2 * s),
+              new Vector2((frameSprite.rect.width - 24) * s, 5 * s));
+        fill.type = Image.Type.Filled;
+        fill.fillMethod = Image.FillMethod.Horizontal;
+        fill.fillOrigin = (int)Image.OriginHorizontal.Left;   // empties from right to left
+
+        DashBar db = bar.AddComponent<DashBar>();
+        db.player = gm.player.GetComponent<PlayerMovement>();
+        db.fill = fill;
         return size;
     }
 

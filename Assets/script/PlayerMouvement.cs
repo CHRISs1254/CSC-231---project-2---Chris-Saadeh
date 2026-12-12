@@ -18,7 +18,8 @@ public class PlayerMovement : MonoBehaviour
     // DASH settings
     public float dashSpeed = 20f;       // how fast the dash goes
     public float dashDuration = 0.15f;  // how long the dash lasts (seconds)
-    public float dashCooldown = 0.5f;   // wait time before you can dash again
+    public float dashCooldown = 1.5f;   // wait time before you can dash again (keep it longer than dashDuration + dashSafeTime,
+                                        // or the player can spam dash and never get hurt)
     public float dashSafeTime = 0.5f;   // extra immune time AFTER the dash ends, so you can escape the enemy
 
     // PlayerHealth asks this before taking damage.
@@ -27,6 +28,11 @@ public class PlayerMovement : MonoBehaviour
 
     // True only during the dash itself (DashTrail uses it to draw the afterimages)
     public bool DashActive => isDashing;
+
+    // The blue dash bar (DashBar) reads these two.
+    // DashCharge: 0 = just dashed, 1 = full. DashReady: can we dash right now?
+    public float DashCharge => 1f - Mathf.Clamp01(dashCooldownTimer / dashCooldown);
+    public bool DashReady => canDash && dashCooldownTimer <= 0f;
 
     private Rigidbody2D rb;
     private float moveInput;
@@ -107,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
         // DASH D. Start a dash with Q or Left Shift
         bool dashPressed = Keyboard.current.qKey.wasPressedThisFrame
                         || Keyboard.current.leftShiftKey.wasPressedThisFrame;
-        if (dashPressed && canDash && dashCooldownTimer <= 0f)
+        if (dashPressed && DashReady)
         {
             StartDash();
             return;
