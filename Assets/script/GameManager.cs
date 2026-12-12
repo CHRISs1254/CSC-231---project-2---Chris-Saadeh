@@ -50,7 +50,8 @@ public class GameManager : MonoBehaviour
         movement = player.GetComponent<PlayerMovement>();
 
         HideAll();
-        if (startScreen == StartScreen.Title)
+        // The title is only in the first scene. Pressing Play in Unity inside another level starts that level right away.
+        if (startScreen == StartScreen.Title && CurrentLevel == 0)
         {
             titlePanel.SetActive(true);
             Freeze(true);                    // game waits behind the title

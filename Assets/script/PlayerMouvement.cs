@@ -39,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded;
     private bool wasGrounded;           // was the player on the ground last frame? (for the land sound)
     private bool facingRight = true;
+    private float platformSpeed;        // sideways speed we get from the moving platform we stand on (0 on normal ground)
 
     private float coyoteCounter;
     private float jumpBufferCounter;
@@ -81,7 +82,16 @@ public class PlayerMovement : MonoBehaviour
 
         // 2. Ground check
         wasGrounded = isGrounded;
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        Collider2D ground = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        isGrounded = ground != null;
+
+        // MOVING PLATFORM: remember its speed. In the air we keep the last one,
+        // so jumping straight up lands back on the platform.
+        if (isGrounded)
+        {
+            MovingPlatform platform = ground.GetComponent<MovingPlatform>();
+            platformSpeed = platform != null ? platform.Velocity.x : 0f;
+        }
 
         // SOUND: just touched the ground this frame = landing
         if (isGrounded && !wasGrounded && AudioManager.instance != null)
@@ -164,7 +174,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(moveInput * moveSpeed + platformSpeed, rb.linearVelocity.y);
 
         if (rb.linearVelocity.y < 0f)
             rb.gravityScale = normalGravity * fallMultiplier;
@@ -197,6 +207,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isDashing = false;
         dashSafeTimer = 0f;             // no leftover immunity after dying
+        platformSpeed = 0f;             // don't slide after coming back
         rb.gravityScale = normalGravity;
     }
 
