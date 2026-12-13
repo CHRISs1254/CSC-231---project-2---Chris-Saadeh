@@ -10,7 +10,6 @@ public class StatueBoss : MonoBehaviour
 {
     [Header("Fight")]
     public float wakeRange = 5f;        // wakes up when the player is this close
-    public float arenaSize = 13f;       // follows the player this far left and right of where you placed it
     public float flyHeight = 3.3f;      // how high its feet are while it flies
     public float flySpeed = 9f;
     public float followTime = 1.4f;     // flies above the player this long
@@ -36,6 +35,14 @@ public class StatueBoss : MonoBehaviour
     public ParticleSystem smoke;        // purple smoke under it while it flies
     public CursedSoul cursedSoul;       // prefab it sends at the player
 
+    [Header("Big slam")]
+    public int bigSlamEvery = 3;        // every 3rd slam is a big one (every 2nd when it's angry)
+    public float bigWarningTime = 1.6f; // longer warning, so you know it's coming
+    public ParticleSystem charge;       // smoke it pulls in during the warning
+    public ParticleSystem groundSmoke;  // prefab: thin smoke on the whole platform = don't stay on the ground!
+    public SmokeWave wave;              // prefab: the wave of smoke
+    public Light2D eyeLight;
+
     [Header("Death")]
     public GameObject[] cracks;         // 3 pictures of glowing cracks, shown one after the other
     public Light2D innerLight;          // light that comes out of the cracks
@@ -50,6 +57,8 @@ public class StatueBoss : MonoBehaviour
     private CameraFollow cam;
     private Vector3 home;
     private float floorY;
+    private float leftEdge;             // where the platform it stands on starts and ends
+    private float rightEdge;
     private float halfHeight;           // from the middle of the picture to the feet
     private int maxHits;
     private bool fighting;
@@ -57,6 +66,8 @@ public class StatueBoss : MonoBehaviour
     private Vector3 flyVelocity;        // its speed right now (SmoothDamp uses it)
     private float side = 1f;            // 1 = sword on the left, -1 = sword on the right
     private float trailTimer;
+    private float eyeBrightness;        // the normal light of its eyes
+    private ParticleSystem warningSmoke;
 
     // Angry = half of its health is gone
     private bool Angry => health.hits <= maxHits / 2;
@@ -68,6 +79,7 @@ public class StatueBoss : MonoBehaviour
         col = GetComponent<Collider2D>();
         cam = Camera.main.GetComponent<CameraFollow>();
         maxHits = health.hits;
+        eyeBrightness = eyeLight.intensity;
         sr = GetComponent<SpriteRenderer>();
         halfHeight = sr.bounds.extents.y;
 
@@ -75,6 +87,9 @@ public class StatueBoss : MonoBehaviour
         RaycastHit2D floor = Physics2D.Raycast(transform.position, Vector2.down, 8f, groundLayer);
         floorY = floor.collider != null ? floor.point.y : transform.position.y - halfHeight;
         home = new Vector3(transform.position.x, floorY + halfHeight, 0f);
+
+        leftEdge = FindEdge(-1f);
+        rightEdge = FindEdge(1f);
 
         healthBar.transform.SetParent(null);     // so it doesn't move with the boss
 
@@ -84,6 +99,22 @@ public class StatueBoss : MonoBehaviour
             goal.gameObject.SetActive(false);
 
         Sleep();
+    }
+
+    // Checks the floor step by step until it ends
+    private float FindEdge(float direction)
+    {
+        float x = home.x;
+        while (Mathf.Abs(x - home.x) < 60f &&
+               Physics2D.Raycast(new Vector2(x + direction * 0.5f, floorY + 0.5f), Vector2.down, 1f, groundLayer))
+            x += direction * 0.5f;
+        return x;
+    }
+
+    // The closest x to the player where it's still above the platform
+    private float AbovePlatform(float x)
+    {
+        return Mathf.Clamp(x, leftEdge + 1.5f, rightEdge - 1.5f);
     }
 
     private void Update()
@@ -99,6 +130,7 @@ public class StatueBoss : MonoBehaviour
         if (fighting && player.IsDead && health.hits > 0)
         {
             StopAllCoroutines();
+            StopBigSlam();
             StartCoroutine(GoHome());
         }
 
@@ -135,7 +167,8 @@ public class StatueBoss : MonoBehaviour
         int slams = 0;
         while (true)                             // until Die() stops it
         {
-            yield return Slam();
+            int every = Angry ? bigSlamEvery - 1 : bigSlamEvery;
+            yield return Slam((slams + 1) % every == 0);          // true = big slam
             yield return Stuck();
 
             slams++;
@@ -164,17 +197,20 @@ public class StatueBoss : MonoBehaviour
         flyVelocity = Vector3.zero;
     }
 
-    private IEnumerator Slam()
+    private IEnumerator Slam(bool big)
     {
         float standY = floorY + halfHeight * bigScale;            // its middle when it stands on the floor
         eyes.SetActive(true);
         health.shielded = true;
         smoke.Play();
 
-        // 1. Fly above the player
-        for (float t = 0f; t < (Angry ? followTime * 0.6f : followTime); t += Time.deltaTime)
+        // 1. Chase the player over the whole platform. If he is still far away, keep going a bit longer
+        float chaseTime = Angry ? followTime * 0.6f : followTime;
+        float distance = 0f;
+        for (float t = 0f; t < chaseTime || (distance > 1.5f && t < chaseTime + 3f); t += Time.deltaTime)
         {
-            float x = Mathf.Clamp(player.transform.position.x, home.x - arenaSize, home.x + arenaSize);
+            float x = AbovePlatform(player.transform.position.x);
+            distance = Mathf.Abs(x - transform.position.x);
             FlyTo(new Vector3(x, standY + flyHeight, 0f));
             yield return null;
         }
@@ -182,14 +218,19 @@ public class StatueBoss : MonoBehaviour
         // 2. Warning: stop, rise a little, lift the sword and shake. It won't follow anymore, so move away!
         Vector3 spot = transform.position;
         float startAngle = Angle();
-        for (float t = 0f; t < warningTime; t += Time.deltaTime)
+        float seconds = big ? bigWarningTime : warningTime;
+        if (big) WarnBigSlam();
+        for (float t = 0f; t < seconds; t += Time.deltaTime)
         {
-            float done = Mathf.SmoothStep(0f, 1f, t / warningTime);          // 0 -> 1
+            float done = Mathf.SmoothStep(0f, 1f, t / seconds);              // 0 -> 1
             transform.position = spot + new Vector3(Random.Range(-0.08f, 0.08f), done * 0.8f, 0f);
+            if (big)                                              // its eyes blink, very bright
+                eyeLight.intensity = Mathf.Repeat(t, 0.3f) < 0.15f ? eyeBrightness * 4f : 0f;
             SetAngle(Mathf.Lerp(startAngle, -raiseAngle * side, done));
             yield return null;
         }
         smoke.Stop();
+        StopBigSlam();
 
         // 3. Crash down. The only moment it can hurt by touching
         if (AudioManager.instance != null)
@@ -210,8 +251,46 @@ public class StatueBoss : MonoBehaviour
         cam.Shake(0.3f, 0.25f);
         if (AudioManager.instance != null)
             AudioManager.instance.PlayKill();                     // SOUND: crash
+        if (big)
+        {
+            // The smoke rolls to both ends of the platform. Jump over it!
+            cam.Shake(0.5f, 0.35f);
+            Vector3 ground = new Vector3(transform.position.x, floorY, 0f);
+            Instantiate(wave, ground, Quaternion.identity).Go(-1f, leftEdge);
+            Instantiate(wave, ground, Quaternion.identity).Go(1f, rightEdge);
+        }
         yield return new WaitForSeconds(0.1f);
         col.enabled = false;
+    }
+
+    // Everything that says "a big slam is coming"
+    private void WarnBigSlam()
+    {
+        charge.Play();
+        cam.Shake(bigWarningTime, 0.05f);
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlayRise();                     // SOUND: warning
+
+        // Thin smoke on the whole platform
+        Vector3 middle = new Vector3((leftEdge + rightEdge) / 2f, floorY, 0f);
+        warningSmoke = Instantiate(groundSmoke, middle, Quaternion.identity);
+        float width = rightEdge - leftEdge;
+        ParticleSystem.ShapeModule shape = warningSmoke.shape;
+        shape.scale = new Vector3(width, 0.1f, 0f);
+        ParticleSystem.EmissionModule emission = warningSmoke.emission;
+        emission.rateOverTime = width * 12f;                       // wide platform = more smoke
+        warningSmoke.Play();
+    }
+
+    private void StopBigSlam()
+    {
+        charge.Stop();
+        eyeLight.intensity = eyeBrightness;
+        if (warningSmoke != null)
+        {
+            warningSmoke.Stop();
+            Destroy(warningSmoke.gameObject, 2f);
+        }
     }
 
     private IEnumerator Stuck()
@@ -225,32 +304,26 @@ public class StatueBoss : MonoBehaviour
 
     private IEnumerator SendSouls()
     {
-        // Fly back to the middle
         smoke.Play();
-        Vector3 middle = new Vector3(home.x, floorY + halfHeight * bigScale + flyHeight, 0f);
-        while (Vector2.Distance(transform.position, middle) > 0.6f)
-        {
-            FlyTo(middle);
-            yield return null;
-        }
-
         int count = Angry ? souls + 1 : souls;
         for (int i = 0; i < count; i++)
         {
+            yield return FollowBeside(0.8f);
             Vector3 side = new Vector3(i % 2 == 0 ? -2.5f : 2.5f, 0f, 0f);
             CursedSoul soul = Instantiate(cursedSoul, transform.position + side, Quaternion.identity);
             soul.wakeRange = 100f;                                // chases right away
-            yield return Hover(middle, 0.6f);
         }
-        yield return Hover(middle, 1.5f);
+        yield return FollowBeside(1.2f);
     }
 
-    // Stay around a point for some seconds, still floating
-    private IEnumerator Hover(Vector3 point, float seconds)
+    // Fly next to the player for some seconds, not right above him
+    private IEnumerator FollowBeside(float seconds)
     {
+        float standY = floorY + halfHeight * bigScale;
         for (float t = 0f; t < seconds; t += Time.deltaTime)
         {
-            FlyTo(point);
+            float beside = transform.position.x > player.transform.position.x ? 4f : -4f;
+            FlyTo(new Vector3(AbovePlatform(player.transform.position.x + beside), standY + flyHeight, 0f));
             yield return null;
         }
     }
@@ -322,6 +395,8 @@ public class StatueBoss : MonoBehaviour
         // Its cursed souls die with it
         foreach (CursedSoul soul in FindObjectsByType<CursedSoul>(FindObjectsSortMode.None))
             Destroy(soul.gameObject);
+        foreach (SmokeWave smokeWave in FindObjectsByType<SmokeWave>(FindObjectsSortMode.None))
+            smokeWave.Stop();
 
         healthBar.SetActive(false);
         smoke.Stop();
