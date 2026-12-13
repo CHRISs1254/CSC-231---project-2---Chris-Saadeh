@@ -61,6 +61,7 @@ public class HellGato : MonoBehaviour
                 {
                     Face(Mathf.Sign(player.position.x - transform.position.x));
                     Enter(State.Warning, warningTime, "gato crouch", 1f);
+                    AudioManager.Play("gato warning");   // SOUND: a low growl
                 }
                 else if (PathIsClear()) Move(walkSpeed);
                 else Face(-dir);                         // edge or wall: turn around
@@ -73,8 +74,7 @@ public class HellGato : MonoBehaviour
                 {
                     glow.intensity = glowBrightness;
                     Enter(State.Charge, chargeTime, "gato run", 1.5f);
-                    if (AudioManager.instance != null)
-                        AudioManager.instance.PlayGhostAttack();    // SOUND: swoop
+                    AudioManager.Play("gato attack");
                 }
                 break;
 

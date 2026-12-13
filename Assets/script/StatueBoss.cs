@@ -182,8 +182,7 @@ public class StatueBoss : MonoBehaviour
         eyes.SetActive(true);
         healthBar.SetActive(true);
         cam.Shake(1.2f, 0.08f);
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayRise();    // SOUND: it comes alive
+        AudioManager.Play("boss wake");
 
         for (float t = 0f; t < 1.2f; t += Time.deltaTime)
         {
@@ -233,8 +232,7 @@ public class StatueBoss : MonoBehaviour
         StopBigSlam();
 
         // 3. Crash down. The only moment it can hurt by touching
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayGhostAttack();              // SOUND: swoosh
+        AudioManager.Play("boss swing");
         col.enabled = true;
         while (transform.position.y > standY)
         {
@@ -249,12 +247,12 @@ public class StatueBoss : MonoBehaviour
         SetAngle(6f * side);                                      // stays a bit bent over while it's stuck
         dust.Play();
         cam.Shake(0.3f, 0.25f);
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayKill();                     // SOUND: crash
+        AudioManager.Play("boss slam");
         if (big)
         {
             // The smoke rolls to both ends of the platform. Jump over it!
             cam.Shake(0.5f, 0.35f);
+            AudioManager.Play("smoke wave");
             Vector3 ground = new Vector3(transform.position.x, floorY, 0f);
             Instantiate(wave, ground, Quaternion.identity).Go(-1f, leftEdge);
             Instantiate(wave, ground, Quaternion.identity).Go(1f, rightEdge);
@@ -268,8 +266,7 @@ public class StatueBoss : MonoBehaviour
     {
         charge.Play();
         cam.Shake(bigWarningTime, 0.05f);
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayRise();                     // SOUND: warning
+        AudioManager.Play("big slam warning");
 
         // Thin smoke on the whole platform
         Vector3 middle = new Vector3((leftEdge + rightEdge) / 2f, floorY, 0f);
@@ -408,8 +405,7 @@ public class StatueBoss : MonoBehaviour
         {
             cracks[i].SetActive(true);
             cam.Shake(0.2f, 0.08f);
-            if (AudioManager.instance != null)
-                AudioManager.instance.PlayLand();                 // SOUND: stone crack
+            AudioManager.Play("stone crack");
 
             for (float t = 0f; t < 0.6f; t += Time.deltaTime)
             {
@@ -434,8 +430,7 @@ public class StatueBoss : MonoBehaviour
             crack.SetActive(false);
         dust.Play();
         cam.Shake(0.4f, 0.2f);
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayKill();                     // SOUND: it breaks
+        AudioManager.Play("boss break");
 
         // 3. The portal starts to open in the middle of the stones
         Vector3 portalSpot = new Vector3(spot.x, floorY + 3f, 0f);
@@ -449,8 +444,7 @@ public class StatueBoss : MonoBehaviour
         {
             Vector3 near = spot + new Vector3(Random.Range(-1.3f, 1.3f), Random.Range(-1.8f, 0.8f), 0f);
             Instantiate(freedSoul, near, Quaternion.identity);
-            if (i == 0 && AudioManager.instance != null)
-                AudioManager.instance.PlayCollect();              // SOUND: souls are free
+            if (i == 2) AudioManager.Play("souls free");          // SOUND: a bit later, so the crash doesn't cover it
 
             for (float t = 0f; t < 0.25f; t += Time.deltaTime)
             {

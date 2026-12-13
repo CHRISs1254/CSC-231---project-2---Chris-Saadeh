@@ -1,26 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using TMPro;
 
-// Plays all sound effects and the music. Other scripts call AudioManager.instance.PlayJump() etc.
+// Plays all sound effects and the music.
+// Every sound is a file in Assets/Resources/Sounds. Other scripts play one by its file name: AudioManager.Play("dash")
 // Press M (or click the Mute button) to turn all sound on/off.
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
-
-    [Header("Player sounds (drag the files here)")]
-    public AudioClip jumpClip;         // jump.ogg (also used for landing, lower pitch)
-
-    public AudioClip collectClip;      // collect.wav
-    public AudioClip hurtClip;         // hurt.ogg
-    public AudioClip winClip;          // win.wav
-    public AudioClip heroAttackClip;   // attack.ogg - hero sword swing
-
-    [Header("Enemy sounds")]
-    public AudioClip riseClip;         // rise.ogg         - skeleton comes out of the ground
-
-    public AudioClip ghostAttackClip;  // ghost_attack.wav - ghost lunges
-    public AudioClip killClip;         // kill.ogg         - an enemy dies
 
     [Header("Music")]
     public AudioClip music;            // sci_fi_platformer04_main_loop.ogg
@@ -36,20 +25,31 @@ public class AudioManager : MonoBehaviour
     // static = stays the same after Restart reloads the scene
     private static bool muted = false;
 
-    private AudioSource musicSource;   // plays the music on loop
-    private AudioSource sfxSource;     // plays normal sound effects
-    private AudioSource landSource;    // plays the landing sound (lower pitch)
+    private static AudioSource sfxSource;      // plays the sound effects
+    private static AudioSource variedSource;   // plays sounds you hear all the time (jump, sword...)
+
+    private AudioSource musicSource;           // plays the music on loop
+    private Dictionary<string, AudioClip> sounds = new Dictionary<string, AudioClip>();   // file name -> sound
 
     private void Awake()
     {
         instance = this;
 
-        // Make 3 speakers on this object
-        musicSource = gameObject.AddComponent<AudioSource>();
-        sfxSource = gameObject.AddComponent<AudioSource>();
-        landSource = gameObject.AddComponent<AudioSource>();
+        // Load every sound in the folder and remember it by its name
+        foreach (AudioClip clip in Resources.LoadAll<AudioClip>("Sounds"))
+            sounds[clip.name] = clip;
 
-        landSource.pitch = 0.6f;       // the jump sound, deeper = a soft "thud" for landing
+        musicSource = gameObject.AddComponent<AudioSource>();
+
+        // The sound effects get their own object that stays when a new scene loads,
+        // so the sound of a button isn't cut when the button loads a level. Made only once.
+        if (sfxSource == null)
+        {
+            GameObject speaker = new GameObject("Sound Effects");
+            DontDestroyOnLoad(speaker);
+            sfxSource = speaker.AddComponent<AudioSource>();
+            variedSource = speaker.AddComponent<AudioSource>();
+        }
     }
 
     private void Start()
@@ -63,6 +63,10 @@ public class AudioManager : MonoBehaviour
         musicSource.volume = musicVolume;
         musicSource.Play();
 
+        // Every button in the level makes a click, even the ones in hidden menus
+        foreach (Button button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            button.onClick.AddListener(() => Play("click"));
+
         ApplyMute();
     }
 
@@ -74,56 +78,27 @@ public class AudioManager : MonoBehaviour
 
     // ---------- Other scripts call these ----------
 
-    public void PlayJump()
+    // Plays one sound by its file name
+    public static void Play(string soundName)
     {
-        Play(jumpClip);
+        PlayOn(sfxSource, soundName);
     }
 
-    public void PlayLand()
+    // Same, but a little higher or lower every time, so a sound you hear often doesn't get boring
+    public static void PlayVaried(string soundName)
     {
-        if (jumpClip != null) landSource.PlayOneShot(jumpClip, sfxVolume * 0.5f);
+        if (variedSource != null) variedSource.pitch = Random.Range(0.92f, 1.08f);
+        PlayOn(variedSource, soundName);
     }
 
-    public void PlayCollect()
+    private static void PlayOn(AudioSource source, string soundName)
     {
-        Play(collectClip);
-    }
+        if (instance == null) return;       // no AudioManager in this scene
 
-    public void PlayHurt()
-    {
-        Play(hurtClip);
-    }
-
-    public void PlayWin()
-    {
-        Play(winClip);
-    }
-
-    public void PlayHeroAttack()
-    {
-        Play(heroAttackClip);
-    }
-
-    public void PlayRise()
-    {
-        Play(riseClip);
-    }
-
-    public void PlayGhostAttack()
-    {
-        Play(ghostAttackClip);
-    }
-
-    public void PlayKill()
-    {
-        Play(killClip);
-    }
-
-    // Plays one sound, but only if a clip was dragged in (no error if a slot is empty)
-    private void Play(AudioClip clip)
-    {
-        if (clip != null)
-            sfxSource.PlayOneShot(clip, sfxVolume);
+        if (instance.sounds.TryGetValue(soundName, out AudioClip clip))
+            source.PlayOneShot(clip, instance.sfxVolume);
+        else
+            Debug.LogWarning("No sound called " + soundName);
     }
 
     // ---------- Volume (the sliders in SettingsMenu call these) ----------

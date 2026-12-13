@@ -7,6 +7,7 @@ public class SkeletonAmbush : MonoBehaviour
     public float speed = 2f;          // walking speed
     public float chaseHeight = 1.5f;  // only chases if the player is about on the same floor (up/down distance)
     public float chaseRange = 8f;     // only chases if the player is this close (left/right distance)
+    public float maxStep = 0.4f;      // the floor in front can be this much higher or lower than its feet
     public Transform edgeCheck;       // empty child in front of the feet
     public string riseAnim = "skelo rise no cloth";   // clip names, must match exactly
     public string walkAnim = "skelo no cloth walk";
@@ -82,10 +83,10 @@ public class SkeletonAmbush : MonoBehaviour
         transform.position += new Vector3(dir * speed * Time.deltaTime, 0f, 0f);
     }
 
-    // Is there floor in front of the feet?
-    // Shoots an invisible line straight down from a bit above the edgeCheck to a bit below it,
-    // so it still works if the skeleton is placed a little too high or too low.
-    // Any solid collider counts as floor (not triggers like enemies or the death zone, and not the player).
+    // Is there floor in front of the feet, at the same height as the feet?
+    // Shoots an invisible line straight down from a bit above the edgeCheck to a bit below it.
+    // The first solid thing it hits decides: much higher = a wall, much lower = a drop. Both mean "stop".
+    // Triggers, the player and crumbling platforms don't count as floor.
     private bool GroundAhead()
     {
         Vector2 start = (Vector2)edgeCheck.position + Vector2.up * 0.5f;
@@ -93,7 +94,8 @@ public class SkeletonAmbush : MonoBehaviour
         {
             if (hit.collider.isTrigger) continue;
             if (hit.collider.GetComponentInParent<PlayerHealth>() != null) continue;
-            return true;
+            if (hit.collider.GetComponentInParent<CrumblingPlatform>() != null) continue;
+            return Mathf.Abs(hit.point.y - edgeCheck.position.y) < maxStep;
         }
         return false;
     }
@@ -126,8 +128,7 @@ public class SkeletonAmbush : MonoBehaviour
         sr.enabled = true;                       // appear
         anim.Play(riseAnim, 0, 0f);              // play the rise from the first frame
 
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayRise();    // SOUND: skeleton rises from the ground
+        AudioManager.Play("skeleton rise");
 
         // walk toward the player first
         patrolDir = Mathf.Sign(player.position.x - transform.position.x);

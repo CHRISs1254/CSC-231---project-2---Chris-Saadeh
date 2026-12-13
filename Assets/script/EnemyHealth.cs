@@ -21,6 +21,7 @@ public class EnemyHealth : MonoBehaviour
     public void TakeHit()
     {
         hits--;
+        AudioManager.PlayVaried("hit");   // SOUND: the sword hits something
 
         // EFFECT: hit flash
         sr.color = Color.red;
@@ -42,8 +43,7 @@ public class EnemyHealth : MonoBehaviour
         foreach (Collider2D c in GetComponents<Collider2D>())
             c.enabled = false;
 
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayKill();
+        AudioManager.Play("enemy die");
 
         Destroy(gameObject, flashTime); // disappear after the red flash
     }

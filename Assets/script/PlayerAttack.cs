@@ -37,8 +37,7 @@ public class PlayerAttack : MonoBehaviour
             cooldownTimer = cooldown;
             movement.PlayLockedAnim("attack", animTime);    // show the swing
 
-            if (AudioManager.instance != null)
-                AudioManager.instance.PlayHeroAttack();      // SOUND: sword
+            AudioManager.PlayVaried("sword");
 
             Invoke(nameof(DoHit), hitDelay);
         }

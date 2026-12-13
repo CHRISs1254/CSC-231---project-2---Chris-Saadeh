@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;   // for PixelPerfectCamera
 
 // Put this on the Main Camera. It smoothly follows the player.
 public class CameraFollow : MonoBehaviour
@@ -11,6 +12,13 @@ public class CameraFollow : MonoBehaviour
     private Vector3 velocity;                       // used by SmoothDamp to remember the camera's speed
     private float shakeTimer;                       // seconds of shaking left
     private float shakeAmount;                      // how strong the shake is
+
+    // Always show the same part of the level, on every screen size. Without this, some sizes
+    // show more of the level than the sky covers. Other screen shapes get black bars.
+    private void Awake()
+    {
+        GetComponent<PixelPerfectCamera>().cropFrame = PixelPerfectCamera.CropFrame.StretchFill;
+    }
 
     // The boss calls this, for example Shake(0.3f, 0.25f)
     public void Shake(float time, float amount)

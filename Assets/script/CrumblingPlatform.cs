@@ -35,6 +35,7 @@ public class CrumblingPlatform : MonoBehaviour
         state = State.Shaking;
         timer = shakeTime;
         crumbs.Play();
+        AudioManager.Play("platform crumble");
     }
 
     private void Update()

@@ -44,8 +44,8 @@ CSC 231 Project 2: Platformer MVP (Level 1), by Chris Saadeh
 - **Liberation Sans** (TextMeshPro default font, used for the controls list and numbers) | License: SIL Open Font License
 
 ### Sound and music
-- **Sound effects:** jump, landing, sword attack, hurt, enemy kill and skeleton rise come from the
+- **Sound effects from the pack:** jump, sword, hurt, enemy die and skeleton rise come from the
   Gothicvania Cemetery pack by Ansimuz (CC0).
-- **Music:** "sci_fi_platformer04_main_loop", included in the Gothicvania Cemetery pack (CC0 per the pack license).
-- **Sound effects made with AI:** soul collect, ghost attack and level-complete sounds were
-  generated with code by Claude for this game.
+- **Sound effects made with AI:** all the other sounds in `Assets/Resources/Sounds` were made with code by Claude
+  for this game. Most of them are changed and mixed versions of the pack sounds above.
+- **Music:** "sci_fi_platformer04_main_loop", included in the Gothicvania Cemetery pack by Ansimuz (CC0 per the pack license).

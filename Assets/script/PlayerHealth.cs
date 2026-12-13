@@ -57,9 +57,6 @@ public class PlayerHealth : MonoBehaviour
         if (invincibleTimer > 0f) return;   // still immune
         if (movement.IsDashing) return;     // dashing phases through enemies
 
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayHurt();   // SOUND: hurt
-
         health--;
         if (health <= 0)
         {
@@ -67,6 +64,7 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
+        AudioManager.Play("hurt");
         invincibleTimer = invincibleTime;                                   // immunity after a hit
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, hurtBounce);   // little hop
         movement.PlayHurt(0.3f);                                            // hurt pose
@@ -79,8 +77,7 @@ public class PlayerHealth : MonoBehaviour
         isDead = true;
         lives--;
 
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayHurt();   // SOUND: death (same hurt sound)
+        AudioManager.Play("death");
 
         invincibleTimer = 0f;
         sr.enabled = true;

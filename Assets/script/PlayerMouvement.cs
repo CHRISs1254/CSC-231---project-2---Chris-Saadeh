@@ -97,8 +97,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // SOUND: just touched the ground this frame = landing
-        if (isGrounded && !wasGrounded && AudioManager.instance != null)
-            AudioManager.instance.PlayLand();
+        if (isGrounded && !wasGrounded)
+            AudioManager.PlayVaried("land");
 
         // 3. Coyote timer
         if (isGrounded)
@@ -145,8 +145,7 @@ public class PlayerMovement : MonoBehaviour
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
 
-            if (AudioManager.instance != null)
-                AudioManager.instance.PlayJump();   // SOUND: jump
+            AudioManager.PlayVaried("jump");   // SOUND: jump
         }
 
         // 6. Variable jump height
@@ -188,6 +187,7 @@ public class PlayerMovement : MonoBehaviour
     // DASH F. Begin the dash
     void StartDash()
     {
+        AudioManager.Play("dash");   // SOUND: dash
         isDashing = true;
         canDash = false;
         dashTimer = dashDuration;

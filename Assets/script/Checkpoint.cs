@@ -14,6 +14,7 @@ public class Checkpoint : MonoBehaviour
         {
             health.SetCheckpoint(other.transform.position);
             activated = true;
+            AudioManager.Play("checkpoint");
             sparkles.Play();             // start the golden sparkles
         }
     }

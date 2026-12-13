@@ -44,7 +44,7 @@ public class SettingsMenu : MonoBehaviour
         // (unscaled time, because the game is frozen in the menus)
         if (Time.unscaledTime >= nextTestSound)
         {
-            AudioManager.instance.PlayCollect();
+            AudioManager.Play("collect");
             nextTestSound = Time.unscaledTime + 0.2f;
         }
     }

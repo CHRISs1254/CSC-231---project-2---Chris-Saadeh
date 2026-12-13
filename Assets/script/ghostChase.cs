@@ -73,8 +73,7 @@ public class GhostChase : MonoBehaviour
                     timer = attackTime;
                     col.enabled = true;     // now it can kill
 
-                    if (AudioManager.instance != null)
-                        AudioManager.instance.PlayGhostAttack();   // SOUND: ghostly swoop
+                    AudioManager.Play("ghost attack");
                 }
                 break;
 

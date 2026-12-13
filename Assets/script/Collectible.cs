@@ -11,8 +11,7 @@ public class Collectible : MonoBehaviour
         if (SoulCounter.instance != null)
             SoulCounter.instance.AddSoul();                        // +1 on the counter
 
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayCollect();                   // SOUND: collect
+        AudioManager.Play("collect");
 
         if (pickupEffect != null)
             Instantiate(pickupEffect, transform.position, Quaternion.identity);  // burst

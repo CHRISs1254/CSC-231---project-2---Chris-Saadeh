@@ -182,7 +182,15 @@ public class GameManager : MonoBehaviour
         playing = false;
         hud.SetActive(false);
         gameOverPanel.SetActive(true);
+        AudioManager.Play("game over");
         Freeze(true);
+    }
+
+    public void StartCutscene()              // the ending calls this: no pause menu, no HUD, no controls
+    {
+        playing = false;
+        hud.SetActive(false);
+        movement.enabled = false;
     }
 
     public void Win()                        // LevelGoal calls this when the player reaches the end

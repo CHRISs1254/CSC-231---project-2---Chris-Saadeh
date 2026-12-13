@@ -43,6 +43,7 @@ public class CursedSoul : MonoBehaviour
                     state = State.Warning;
                     timer = warningTime;
                     sr.color = angryColor;
+                    AudioManager.Play("soul wake");   // SOUND: it shakes faster and faster
                 }
                 break;
 
@@ -52,8 +53,6 @@ public class CursedSoul : MonoBehaviour
                 {
                     state = State.Chasing;
                     timer = chaseTime;
-                    if (AudioManager.instance != null)
-                        AudioManager.instance.PlayGhostAttack();   // SOUND: swoop
                 }
                 break;
 
@@ -82,8 +81,7 @@ public class CursedSoul : MonoBehaviour
         if (DistanceToPlayer() < explodeRange)
             player.TakeDamage();                     // does nothing if he is dashing
 
-        if (AudioManager.instance != null)
-            AudioManager.instance.PlayKill();        // SOUND: explosion
+        AudioManager.Play("soul explode");
 
         Instantiate(explosion, transform.position, Quaternion.identity);
         Destroy(gameObject);
