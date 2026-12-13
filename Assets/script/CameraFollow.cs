@@ -9,6 +9,15 @@ public class CameraFollow : MonoBehaviour
     public float lookAhead = 2f;                    // shows more of the level in front of the player
 
     private Vector3 velocity;                       // used by SmoothDamp to remember the camera's speed
+    private float shakeTimer;                       // seconds of shaking left
+    private float shakeAmount;                      // how strong the shake is
+
+    // The boss calls this, for example Shake(0.3f, 0.25f)
+    public void Shake(float time, float amount)
+    {
+        shakeTimer = time;
+        shakeAmount = amount;
+    }
 
     // LateUpdate runs after the player has moved this frame, so the camera never lags a frame behind
     private void LateUpdate()
@@ -26,5 +35,12 @@ public class CameraFollow : MonoBehaviour
 
         // Glide toward that point instead of snapping to it
         transform.position = Vector3.SmoothDamp(transform.position, wanted, ref velocity, smoothTime);
+
+        // Shake: move it a tiny bit in a random direction every frame
+        if (shakeTimer > 0f)
+        {
+            shakeTimer -= Time.deltaTime;
+            transform.position += (Vector3)(Random.insideUnitCircle * shakeAmount);
+        }
     }
 }

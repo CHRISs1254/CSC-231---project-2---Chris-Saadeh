@@ -10,6 +10,7 @@ public class PlayerHealth : MonoBehaviour
 
     public int Health => health;        // the HUD reads these
     public int Lives => lives;
+    public bool IsDead => isDead;       // the boss reads this
 
     private int health;
     private float invincibleTimer;

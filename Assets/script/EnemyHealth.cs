@@ -6,10 +6,12 @@ public class EnemyHealth : MonoBehaviour
     public int hits = 1;                // how many sword hits to kill it
     public float flashTime = 0.1f;      // how long it flashes red when hit
 
+    [HideInInspector] public bool shielded;   // the boss turns this on when the sword shouldn't work
+
     private SpriteRenderer sr;
 
     // A hidden skeleton (invisible underground) can't be hit
-    public bool CanBeHit => sr == null || sr.enabled;
+    public bool CanBeHit => !shielded && (sr == null || sr.enabled);
 
     private void Start()
     {
@@ -25,6 +27,14 @@ public class EnemyHealth : MonoBehaviour
         Invoke(nameof(ResetColor), flashTime);
 
         if (hits > 0) return;           // still alive
+
+        // The boss has its own death scene
+        StatueBoss boss = GetComponent<StatueBoss>();
+        if (boss != null)
+        {
+            boss.Die();
+            return;
+        }
 
         // Dead: stop it from moving or hurting, play the kill sound, then remove it
         foreach (MonoBehaviour script in GetComponents<MonoBehaviour>())

@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 857b2113cc83e6141abfcb4ab78e9706
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1884672867064199909
+    second: cursed-explosion_0
+  - first:
+      213: 8822753339257901281
+    second: cursed-explosion_1
+  - first:
+      213: -3634545930324262038
+    second: cursed-explosion_2
+  - first:
+      213: 7998527350050766963
+    second: cursed-explosion_3
+  - first:
+      213: -198690314514851793
+    second: cursed-explosion_4
+  - first:
+      213: 5597467325642506635
+    second: cursed-explosion_5
+  - first:
+      213: -5113799854774960523
+    second: cursed-explosion_6
+  - first:
+      213: 2166190099231796792
+    second: cursed-explosion_7
+  - first:
+      213: 5848523787315879055
+    second: cursed-explosion_8
+  - first:
+      213: 9016945783860819997
+    second: cursed-explosion_9
+  - first:
+      213: 779958361355336295
+    second: cursed-explosion_10
+  - first:
+      213: 355866791412194188
+    second: cursed-explosion_11
+  - first:
+      213: -4895536014005446868
+    second: cursed-explosion_12
+  - first:
+      213: 4107016437459547421
+    second: cursed-explosion_13
+  - first:
+      213: 2602793495576738069
+    second: cursed-explosion_14
+  - first:
+      213: 4923422369215912033
+    second: cursed-explosion_15
+  - first:
+      213: 9032102445299584051
+    second: cursed-explosion_16
+  - first:
+      213: -3235062285272717479
+    second: cursed-explosion_17
+  - first:
+      213: 8520625244673998384
+    second: cursed-explosion_18
+  - first:
+      213: 3855480488596448655
+    second: cursed-explosion_19
+  - first:
+      213: 1260123557057265480
+    second: cursed-explosion_20
+  - first:
+      213: -8202203067235474947
+    second: cursed-explosion_21
+  - first:
+      213: -943512424152077805
+    second: cursed-explosion_22
+  - first:
+      213: 7070483520167830250
+    second: cursed-explosion_23
+  - first:
+      213: -8461493031990354415
+    second: cursed-explosion_24
+  - first:
+      213: 7144539191216668056
+    second: cursed-explosion_25
+  - first:
+      213: 5118517223133552251
+    second: cursed-explosion_26
+  - first:
+      213: -5805163135385153098
+    second: cursed-explosion_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cursed-explosion_0
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 6
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eabd27bcf3b72a10800000000000000
+      internalID: 1884672867064199909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 1
+        width: 66
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0db57ca67b07a70800000000000000
+      internalID: 8822753339257901281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_2
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 44
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a634e27abbf7f8dc0800000000000000
+      internalID: -3634545930324262038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 0
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 370c5023f3a700f60800000000000000
+      internalID: 7998527350050766963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_4
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 53
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28180f263c1e3df0800000000000000
+      internalID: -198690314514851793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_5
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 53
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8107c240e23ead40800000000000000
+      internalID: 5597467325642506635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_6
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 29
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57eb1bb40222809b0800000000000000
+      internalID: -5113799854774960523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_7
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 4
+        width: 56
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83eeda41b6adf0e10800000000000000
+      internalID: 2166190099231796792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_8
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 3
+        width: 59
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c9263d5612a2150800000000000000
+      internalID: 5848523787315879055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_9
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 49
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18faf5aa60a22d70800000000000000
+      internalID: 9016945783860819997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_10
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 49
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a3e2c4ff7f2da00800000000000000
+      internalID: 779958361355336295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_11
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 35
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b5b7916fa40f400800000000000000
+      internalID: 355866791412194188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_12
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 40
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27d214deef8f0cb0800000000000000
+      internalID: -4895536014005446868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_13
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 23
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d157771a0bd0ff830800000000000000
+      internalID: 4107016437459547421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 9
+        width: 16
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5197c8fd4eafe1420800000000000000
+      internalID: 2602793495576738069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_15
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 16
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16893543f82835440800000000000000
+      internalID: 4923422369215912033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_16
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 31
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33cc403e159785d70800000000000000
+      internalID: 9032102445299584051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_17
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 36
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9576e0cddffba13d0800000000000000
+      internalID: -3235062285272717479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_18
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 13
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ef40d04875f3670800000000000000
+      internalID: 8520625244673998384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_19
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 2
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85ad31c31b618530800000000000000
+      internalID: 3855480488596448655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_20
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 23
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84fff7fd2bbdc7110800000000000000
+      internalID: 1260123557057265480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_21
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df16fc974cbeb2e80800000000000000
+      internalID: -8202203067235474947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_22
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 10
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a6f3df278f7e2f0800000000000000
+      internalID: -943512424152077805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_23
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 6
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae26bd1fc476f1260800000000000000
+      internalID: 7070483520167830250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_24
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 2
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e95c61becb29a80800000000000000
+      internalID: -8461493031990354415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_25
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 2
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d73508a80862360800000000000000
+      internalID: 7144539191216668056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_26
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 0
+        width: 22
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e189d9b40a80740800000000000000
+      internalID: 5118517223133552251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursed-explosion_27
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 3
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1dc2ca2eaef6fa0800000000000000
+      internalID: -5805163135385153098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cursed-explosion_0: 1884672867064199909
+      cursed-explosion_1: 8822753339257901281
+      cursed-explosion_10: 779958361355336295
+      cursed-explosion_11: 355866791412194188
+      cursed-explosion_12: -4895536014005446868
+      cursed-explosion_13: 4107016437459547421
+      cursed-explosion_14: 2602793495576738069
+      cursed-explosion_15: 4923422369215912033
+      cursed-explosion_16: 9032102445299584051
+      cursed-explosion_17: -3235062285272717479
+      cursed-explosion_18: 8520625244673998384
+      cursed-explosion_19: 3855480488596448655
+      cursed-explosion_2: -3634545930324262038
+      cursed-explosion_20: 1260123557057265480
+      cursed-explosion_21: -8202203067235474947
+      cursed-explosion_22: -943512424152077805
+      cursed-explosion_23: 7070483520167830250
+      cursed-explosion_24: -8461493031990354415
+      cursed-explosion_25: 7144539191216668056
+      cursed-explosion_26: 5118517223133552251
+      cursed-explosion_27: -5805163135385153098
+      cursed-explosion_3: 7998527350050766963
+      cursed-explosion_4: -198690314514851793
+      cursed-explosion_5: 5597467325642506635
+      cursed-explosion_6: -5113799854774960523
+      cursed-explosion_7: 2166190099231796792
+      cursed-explosion_8: 5848523787315879055
+      cursed-explosion_9: 9016945783860819997
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
