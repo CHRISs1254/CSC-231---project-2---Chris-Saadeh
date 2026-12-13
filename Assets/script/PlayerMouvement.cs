@@ -63,6 +63,9 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         normalGravity = rb.gravityScale;
+
+        // No friction, so the player slides down walls instead of sticking to them
+        rb.sharedMaterial = new PhysicsMaterial2D { friction = 0f, bounciness = 0f };
     }
 
     void Update()
