@@ -18,12 +18,16 @@ public class PlayerHealth : MonoBehaviour
     private PlayerMovement movement;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
+    private Collider2D col;
+    private CameraFollow cam;
 
     private void Start()
     {
         movement = GetComponent<PlayerMovement>();
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        col = GetComponent<Collider2D>();
+        cam = Camera.main.GetComponent<CameraFollow>();
         respawnPoint = transform.position;
         health = maxHealth;
     }
@@ -67,8 +71,8 @@ public class PlayerHealth : MonoBehaviour
         movement.PlayHurt(0.3f);                                            // hurt pose
     }
 
-    // The pit calls this directly, and TakeDamage calls it at 0 health
-    public void Die()
+    // The pit calls Die(true), and TakeDamage calls Die() at 0 health
+    public void Die(bool fellInPit = false)
     {
         if (isDead) return;
         isDead = true;
@@ -81,9 +85,20 @@ public class PlayerHealth : MonoBehaviour
         sr.enabled = true;
         movement.StopDash();
         movement.canMove = false;
-        rb.linearVelocity = Vector2.zero;
-        rb.simulated = false;              // pause physics while dead
-        movement.PlayAnim("death");
+        if (fellInPit)
+        {
+            // The camera stops and the player keeps falling until he is off the screen
+            cam.enabled = false;
+            col.enabled = false;           // nothing can catch him on the way down
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            movement.PlayAnim("fall");
+        }
+        else
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;          // pause physics while dead
+            movement.PlayAnim("death");
+        }
 
         if (lives > 0)
             Invoke(nameof(Respawn), respawnDelay);       // come back at the last checkpoint
@@ -95,6 +110,8 @@ public class PlayerHealth : MonoBehaviour
     {
         transform.position = respawnPoint;
         rb.simulated = true;
+        col.enabled = true;                // turned off if he fell in a pit
+        cam.enabled = true;
         rb.linearVelocity = Vector2.zero;
         health = maxHealth;                // full health again
         invincibleTimer = invincibleTime;  // safe for a moment after coming back
