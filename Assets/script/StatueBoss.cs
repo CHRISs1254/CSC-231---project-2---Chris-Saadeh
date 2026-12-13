@@ -42,12 +42,12 @@ public class StatueBoss : MonoBehaviour
     public GameObject pieces;           // prefab: the statue cut into stones that fall
     public FreedSoul freedSoul;         // prefab: the souls it had trapped
     public int freedSouls = 8;
+    public GameObject portal;           // prefab: opens where the statue broke. This is the end of the level
 
     private PlayerHealth player;
     private EnemyHealth health;
     private Collider2D col;
     private CameraFollow cam;
-    private GameObject portal;
     private Vector3 home;
     private float floorY;
     private float halfHeight;           // from the middle of the picture to the feet
@@ -78,13 +78,10 @@ public class StatueBoss : MonoBehaviour
 
         healthBar.transform.SetParent(null);     // so it doesn't move with the boss
 
-        // Hide the portal until the boss is dead
+        // The boss opens its own portal when it dies, so hide any other one in the level
         LevelGoal goal = FindFirstObjectByType<LevelGoal>();
         if (goal != null)
-        {
-            portal = goal.gameObject;
-            portal.SetActive(false);
-        }
+            goal.gameObject.SetActive(false);
 
         Sleep();
     }
@@ -365,7 +362,14 @@ public class StatueBoss : MonoBehaviour
         if (AudioManager.instance != null)
             AudioManager.instance.PlayKill();                     // SOUND: it breaks
 
-        // 3. The trapped souls float up, one by one, while the light goes out
+        // 3. The portal starts to open in the middle of the stones
+        Vector3 portalSpot = new Vector3(spot.x, floorY + 3f, 0f);
+        GameObject opened = Instantiate(portal, portalSpot, Quaternion.identity);
+        Collider2D portalTrigger = opened.GetComponent<Collider2D>();
+        portalTrigger.enabled = false;                            // can't enter yet, so the scene isn't cut short
+        Vector3 fullSize = opened.transform.localScale;
+
+        // 4. The trapped souls float up, one by one, while the light goes out
         for (int i = 0; i < freedSouls; i++)
         {
             Vector3 near = spot + new Vector3(Random.Range(-1.3f, 1.3f), Random.Range(-1.8f, 0.8f), 0f);
@@ -376,14 +380,16 @@ public class StatueBoss : MonoBehaviour
             for (float t = 0f; t < 0.25f; t += Time.deltaTime)
             {
                 innerLight.intensity = Mathf.MoveTowards(innerLight.intensity, 0f, 2.5f * Time.deltaTime);
+                float open = (i + t / 0.25f) / freedSouls;        // 0 -> 1 while the souls come out
+                opened.transform.localScale = fullSize * Mathf.SmoothStep(0f, 1f, open);
                 yield return null;
             }
         }
 
-        // 4. A quiet moment, then the portal opens
-        yield return new WaitForSeconds(1.5f);
-        if (portal != null)
-            portal.SetActive(true);
+        // 5. A quiet moment, then the player can walk in
+        opened.transform.localScale = fullSize;
+        yield return new WaitForSeconds(0.7f);
+        portalTrigger.enabled = true;
 
         Destroy(healthBar);
         Destroy(gameObject);

@@ -313,6 +313,7 @@ MonoBehaviour:
   pieces: {fileID: 1324952999525487045, guid: ad75a1d40a9170c4ca024c8a537f6377, type: 3}
   freedSoul: {fileID: 2248050947885123969, guid: c79de68b08e971c4a8b6488316eb0e71, type: 3}
   freedSouls: 8
+  portal: {fileID: 2507604739676486553, guid: f9f2d28a50e7d5b4e895c5291bdc612e, type: 3}
 --- !u!1 &1195068466083027385
 GameObject:
   m_ObjectHideFlags: 0
@@ -10684,7 +10685,7 @@ MonoBehaviour:
   m_LightType: 3
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.6
-  m_Color: {r: 1, g: 0.8, b: 0.45, a: 1}
+  m_Color: {r: 1, g: 0.22, b: 0.18, a: 1}
   m_Intensity: 0
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
