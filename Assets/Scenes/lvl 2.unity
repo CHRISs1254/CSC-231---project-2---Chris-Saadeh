@@ -7438,7 +7438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5738364776802198016, guid: 32651f03aadaa264f8d5a79f1dc4ec22, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.5748396
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5738364776802198016, guid: 32651f03aadaa264f8d5a79f1dc4ec22, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7498,7 +7498,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Parallax
   followX: 0.2
-  followY: 0.5
+  followY: 0
   repeat: 0
 --- !u!1001 &629991176
 PrefabInstance:
@@ -10874,7 +10874,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6446770315105561624, guid: d952d4756bf50c64788fb787740b6777, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.585223
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6446770315105561624, guid: d952d4756bf50c64788fb787740b6777, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10934,7 +10934,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Parallax
   followX: 0.2
-  followY: 0.5
+  followY: 0
   repeat: 0
 --- !u!1 &1137131310
 GameObject:
