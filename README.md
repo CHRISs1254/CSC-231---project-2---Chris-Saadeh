@@ -1,10 +1,20 @@
-                                             SoulBound
+                                            # SoulBound
 
-CSC 231 Project 2: Platformer MVP (Level 1), by Chris Saadeh
+CSC 231 Project 3: Platformer Full Game, by Chris Saadeh
+
+**Play it in your browser:** https://chris-sa.itch.io/soulbound
 
 **Name:** Jack Vane.
 
-**Backstory:** is bound to the graveyard by a curse. Every soul he frees weakens it, and the portal at the end is his way out.
+**Backstory:** Jack is bound to the graveyard by a curse. Every soul he frees weakens it, and the portal at the end is his way out.
+
+## Levels
+
+- **Level 1:** the graveyard, with ghosts and skeletons that rise from the ground. Improved from Project 2.
+- **Level 2:** new moving platforms and a new enemy, the hell-gato, which glows and then charges at you.
+- **Level 3:** new crumbling platforms and cursed souls that look normal but chase you and explode. It ends with the final boss.
+
+Levels unlock one by one, and your progress is saved.
 
 ## Controls
 
@@ -36,7 +46,8 @@ CSC 231 Project 2: Platformer MVP (Level 1), by Chris Saadeh
   https://hypnobius.itch.io/dark-ages-ui | License: free for personal and commercial use, credit optional
 - **Pixel Art Animated Portal** by Frostwindz: the end-of-level portal.
   https://frostwindz.itch.io/pixel-art-fantasy-animated-portal | License: free for personal and commercial use, no redistribution
-- **Soul sprite:** NoobGodoter's spritesheet. [SOURCE LINK + LICENSE]
+- **Soul sprite:** NoobGodoter's spritesheet. 
+- **Art made with AI:** the fence, lantern, candles, bats, fog, crumbling platform, explosion, smoke, portal glow, sparks, the boss's eyes, shadow, cracks and broken pieces, and the Jack statue were made by Claude for this game. The ideas were mine: I decided which assets I wanted, directed how they should look, and approved them before they went into the game.
 
 ### Font
 - **Gothic Pixel Font** by leonardocosta (made with FontStruct).
